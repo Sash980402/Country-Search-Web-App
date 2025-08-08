@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Search App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-globe-americas"></i> Country Explorer</h1>
+            <p>Discover countries around the world</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search for a country, language, currency, or timezone..." autocomplete="off">
+                <button id="clearBtn" class="clear-btn" style="display: none;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="advanced-search-toggle">
+                <button id="advancedSearchToggle" class="advanced-toggle-btn">
+                    <i class="fas fa-cog"></i> Advanced Search
+                </button>
+            </div>
+        </div>
+
+        <div class="advanced-search-panel" id="advancedSearchPanel" style="display: none;">
+            <div class="advanced-search-content">
+                <div class="search-category">
+                    <h4><i class="fas fa-language"></i> Language Search</h4>
+                    <input type="text" id="languageSearch" placeholder="Search by language (e.g., English, Spanish, French)">
+                </div>
+                <div class="search-category">
+                    <h4><i class="fas fa-coins"></i> Currency Search</h4>
+                    <input type="text" id="currencySearch" placeholder="Search by currency (e.g., USD, EUR, GBP)">
+                </div>
+                <div class="search-category">
+                    <h4><i class="fas fa-clock"></i> Timezone Search</h4>
+                    <input type="text" id="timezoneSearch" placeholder="Search by timezone (e.g., UTC, EST, GMT)">
+                </div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="regionFilter">
+                <option value="">All Regions</option>
+                <option value="Africa">Africa</option>
+                <option value="Americas">Americas</option>
+                <option value="Asia">Asia</option>
+                <option value="Europe">Europe</option>
+                <option value="Oceania">Oceania</option>
+            </select>
+            <select id="populationFilter">
+                <option value="">All Populations</option>
+                <option value="small">Small (< 1M)</option>
+                <option value="medium">Medium (1M - 50M)</option>
+                <option value="large">Large (50M - 500M)</option>
+                <option value="huge">Huge (> 500M)</option>
+            </select>
+            <select id="sortBy">
+                <option value="name">Sort by Name</option>
+                <option value="population">Sort by Population</option>
+                <option value="area">Sort by Area</option>
+            </select>
+            <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button id="favoritesToggle" class="favorites-toggle" title="Show Favorites">
+                <i class="fas fa-heart"></i>
+            </button>
+            <button id="mapToggle" class="map-toggle" title="Toggle Map View">
+                <i class="fas fa-map"></i>
+            </button>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading countries...</p>
+        </div>
+
+        <div class="error" id="error" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="errorMessage">Something went wrong. Please try again.</p>
+        </div>
+
+        <div class="countries-grid" id="countriesGrid">
+
+        </div>
+
+        <div class="map-container" id="mapContainer" style="display: none;">
+            <div class="map-instruction">
+                <i class="fas fa-mouse-pointer"></i>
+                <span>Click anywhere on the map to explore countries!</span>
+            </div>
+            <div id="worldMap"></div>
+            <div class="map-controls">
+                <button id="resetMap" class="map-control-btn" title="Reset Map">
+                    <i class="fas fa-home"></i>
+                </button>
+                <button id="fullscreenMap" class="map-control-btn" title="Fullscreen">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="no-results" id="noResults" style="display: none;">
+            <i class="fas fa-search"></i>
+            <h3>No countries found</h3>
+            <p>Try adjusting your search or filters</p>
+        </div>
+    </div>
+
+    <div class="modal" id="countryModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalContent">
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>
